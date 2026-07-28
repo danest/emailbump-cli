@@ -26,12 +26,19 @@ extract, and put `emailbump` on your PATH.
 
 ## Auth
 
-Create an API key in the Email Bump dashboard under **Settings → API keys**
-(keys start with `ebk_`), then:
-
 ```bash
-export EMAILBUMP_API_KEY="ebk_..."
+emailbump login
 ```
+
+Your browser opens with a pairing code — click **Authorize** and choose what to
+grant: a single workspace (a project API key) or your full account (an account
+token for the Management API). The credential is stored in
+`~/.config/emailbump/credentials.json` (0600). Run `emailbump login` again any
+time to switch workspace or grant, `emailbump whoami` to see what's stored, and
+`emailbump logout` to remove it.
+
+For CI and servers, set `EMAILBUMP_API_KEY` (create a key in the dashboard
+under **Settings → API keys**) — the env var always takes precedence.
 
 ## CLI quickstart
 
@@ -72,7 +79,7 @@ emailbump mcp
 Claude Code:
 
 ```bash
-claude mcp add emailbump --env EMAILBUMP_API_KEY=ebk_... -- emailbump mcp
+emailbump login && claude mcp add emailbump -- emailbump mcp
 ```
 
 Claude Desktop (`claude_desktop_config.json`) and Cursor (`.cursor/mcp.json`):
@@ -82,12 +89,14 @@ Claude Desktop (`claude_desktop_config.json`) and Cursor (`.cursor/mcp.json`):
   "mcpServers": {
     "emailbump": {
       "command": "emailbump",
-      "args": ["mcp"],
-      "env": { "EMAILBUMP_API_KEY": "ebk_..." }
+      "args": ["mcp"]
     }
   }
 }
 ```
+
+(After `emailbump login`, no `env` block is needed; add
+`"env": { "EMAILBUMP_API_KEY": "ebk_..." }` to pin a specific key.)
 
 Tools: `send_email`, `get_limits`, `list_contacts`, `create_contact`,
 `get_contact`, `update_contact`, `subscribe_contact`, `unsubscribe_contact`,
