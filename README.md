@@ -30,11 +30,12 @@ extract, and put `emailbump` on your PATH.
 emailbump login
 ```
 
-Your browser opens with a pairing code — click **Authorize** and choose what to
-grant: a single workspace (a project API key) or your full account (an account
-token for the Management API). The credential is stored in
+Your browser opens with a pairing code — click **Authorize** and choose the
+key's scope: **one project** (works only there) or **all access** (provisions
+workspaces/projects and can act in any project you admin — name it with
+`--project <uuid>` on project commands). The credential is stored in
 `~/.config/emailbump/credentials.json` (0600). Run `emailbump login` again any
-time to switch workspace or grant, `emailbump whoami` to see what's stored, and
+time to switch project or scope, `emailbump whoami` to see what's stored, and
 `emailbump logout` to remove it.
 
 For CI and servers, set `EMAILBUMP_API_KEY` (create a key in the dashboard
