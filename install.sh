@@ -12,12 +12,25 @@ INSTALL_DIR="${EMAILBUMP_INSTALL_DIR:-$HOME/.local/bin}"
 
 OS="$(uname -s)"
 ARCH="$(uname -m)"
+# Linux builds are static musl, so they run on any distro regardless of its
+# glibc — Alpine and Debian get the same binary.
 case "$OS-$ARCH" in
-  Darwin-arm64)  TARGET="aarch64-apple-darwin" ;;
-  Darwin-x86_64) TARGET="x86_64-apple-darwin" ;;
+  Darwin-arm64)                TARGET="aarch64-apple-darwin" ;;
+  Darwin-x86_64)               TARGET="x86_64-apple-darwin" ;;
+  Linux-x86_64 | Linux-amd64)  TARGET="x86_64-unknown-linux-musl" ;;
+  Linux-aarch64 | Linux-arm64) TARGET="aarch64-unknown-linux-musl" ;;
+  MINGW* | MSYS* | CYGWIN*)
+    echo "error: this installer is for macOS and Linux." >&2
+    echo "On Windows, download emailbump-x86_64-pc-windows-gnu.zip from:" >&2
+    echo "  https://github.com/$REPO/releases/latest" >&2
+    echo "then unzip it and put emailbump.exe somewhere on your PATH." >&2
+    exit 1
+    ;;
   *)
-    echo "error: no prebuilt binary for $OS/$ARCH yet (Linux and Windows builds are coming)." >&2
-    echo "In the meantime, contact support@emailbump.com or use the REST API directly:" >&2
+    echo "error: no prebuilt binary for $OS/$ARCH." >&2
+    echo "Every release ships macOS (arm64, x86_64), Linux (x86_64, aarch64) and Windows (x86_64):" >&2
+    echo "  https://github.com/$REPO/releases/latest" >&2
+    echo "If yours is missing, the REST API works everywhere:" >&2
     echo "  https://emailbump.com/docs/api-reference" >&2
     exit 1
     ;;
