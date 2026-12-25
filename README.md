@@ -6,7 +6,7 @@ One binary, two ways in:
   REST endpoint and prints the API's JSON verbatim. Built for AI agents and
   scripts as much as for humans.
 - **`emailbump mcp`** — an MCP server on stdio for Claude Desktop, Claude Code,
-  Cursor, and any other Model Context Protocol client. 18 curated tools.
+  Cursor, and any other Model Context Protocol client.
 
 This repository distributes the prebuilt binaries — grab the latest from
 [Releases](https://github.com/danest/emailbump-cli/releases) or use the
@@ -18,8 +18,7 @@ installer below.
 curl -fsSL https://raw.githubusercontent.com/danest/emailbump-cli/main/install.sh | sh
 ```
 
-Installs to `~/.local/bin` (override with `EMAILBUMP_INSTALL_DIR`). macOS
-(Apple Silicon and Intel) today; Linux and Windows builds are coming.
+Installs to `~/.local/bin` (override with `EMAILBUMP_INSTALL_DIR`). The installer supports macOS and Linux on ARM64 and x86-64. On Windows, download the x86-64 zip from Releases and add the extracted executable to your PATH.
 
 Or download a tarball from [Releases](https://github.com/danest/emailbump-cli/releases),
 extract, and put `emailbump` on your PATH.
@@ -71,6 +70,19 @@ Run `emailbump --help` for the full command list: contacts, events, campaigns
 (including A/B variants and winner selection), lists, segments, templates, and
 the management surface (workspaces, projects, domains, project keys).
 
+## Marketing approvals
+
+An operator must enable the workspace owner for marketing approvals. Use a key created by that owner in a project approved for marketing with a current owner declaration. Preview all eligible subscribers in one project or select up to 1,000 addresses.
+
+```bash
+emailbump contacts:marketing --all
+emailbump contacts:marketing --email alex@example.org --email lee@example.org
+```
+
+Review the project, eligible count and active automations. Repeat the same command with `--yes` to apply the approval. **Active automations may send immediately.** With `--all`, the audience is checked again at confirmation. Only approve documented subscribers. Unsubscribes, holds, suppressions and giveaway entries without explicit marketing consent stay excluded.
+
+The [Contacts API](https://emailbump.com/docs/contacts-api#marketing) documents the response and eligibility checks.
+
 ## MCP server
 
 ```bash
@@ -99,16 +111,13 @@ Claude Desktop (`claude_desktop_config.json`) and Cursor (`.cursor/mcp.json`):
 (After `emailbump login`, no `env` block is needed; add
 `"env": { "EMAILBUMP_API_KEY": "ebk_..." }` to pin a specific key.)
 
-Tools: `send_email`, `get_limits`, `list_contacts`, `create_contact`,
-`get_contact`, `update_contact`, `subscribe_contact`, `unsubscribe_contact`,
+Tools include `send_email`, `get_limits`, `list_contacts`, `create_contact`,
+`get_contact`, `update_contact`, `subscribe_contact`, `unsubscribe_contact`, `approve_contact_marketing`,
 `track_event`, `list_campaigns`, `create_campaign`, `get_campaign`,
 `update_campaign`, `send_campaign`, `get_ab_results`, `list_lists`,
 `list_segments`, `list_templates`.
 
-Guardrails are built in, not just documented: `send_campaign` requires
-`confirm: true` and first returns the campaign for human review; consent-
-sensitive tools carry explicit warnings; there are no delete tools on the MCP
-surface at all.
+Use `approve_contact_marketing` with `all: true` or an `emails` array. Show the preview to the user before setting `confirm: true`. With an all-access key, pass `project_id` to select the project.
 
 ## Related
 
