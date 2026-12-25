@@ -72,7 +72,7 @@ the management surface (workspaces, projects, domains, project keys).
 
 ## Marketing approvals
 
-An operator must enable the workspace owner for marketing approvals. Use a key created by that owner in a project approved for marketing with a current owner declaration. Preview all eligible subscribers in one project or select up to 1,000 addresses.
+An operator must enable the workspace owner for marketing approvals. Use that owner’s all-access key in a project approved for marketing with a current owner declaration. Preview all eligible subscribers in one project or select up to 1,000 addresses.
 
 ```bash
 emailbump contacts:marketing --all
